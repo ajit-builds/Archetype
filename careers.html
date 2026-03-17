@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHETYPE | Careers</title>
+
+    <!-- ✅ FIX: @import inside CSS body removed; correct <link> tags in <head> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ══════════════════════════════
+           RESET & VARIABLES
+        ══════════════════════════════ */
+        :root {
+            --brand-red: #cf0a2c;
+            --dark-red: #a0001e;
+            --ink-color: #050505;
+            --off-white: #f4f4f0;
+            --white: #ffffff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--brand-red);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ══════════════════════════════
+           HEADER — identical to all pages
+           (white bg, not red, so it sits
+            on top of the red body cleanly)
+        ══════════════════════════════ */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 200;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 48px;
+            height: 80px;
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .main-header.scrolled {
+            border-color: #eee;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .1);
+        }
+
+        .logo-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .logo-container svg {
+            width: 200px;
+            height: 56px;
+            display: block;
+        }
+
+        .main-nav,
+        .secondary-nav {
+            display: flex;
+            gap: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .main-nav a,
+        .secondary-nav a {
+            text-decoration: none;
+            color: var(--ink-color);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover,
+        .secondary-nav a:hover {
+            color: var(--brand-red);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 300;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--ink-color);
+            border-radius: 2px;
+            transition: all .3s;
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile drawer */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 250;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            pointer-events: none;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: color .2s, opacity .3s, transform .3s;
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open a:nth-child(1) {
+            transition-delay: .05s
+        }
+
+        .mobile-menu.open a:nth-child(2) {
+            transition-delay: .10s
+        }
+
+        .mobile-menu.open a:nth-child(3) {
+            transition-delay: .15s
+        }
+
+        .mobile-menu.open a:nth-child(4) {
+            transition-delay: .20s
+        }
+
+        .mobile-menu.open a:nth-child(5) {
+            transition-delay: .25s
+        }
+
+        .mobile-menu.open a:nth-child(6) {
+            transition-delay: .30s
+        }
+
+        .mobile-menu a:hover {
+            color: var(--brand-red);
+        }
+
+        /* ══════════════════════════════
+           CAREERS CONTENT
+        ══════════════════════════════ */
+        .careers-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: clamp(100px, 12vw, 180px) clamp(20px, 4vw, 40px) clamp(60px, 8vw, 100px);
+        }
+
+        /* Big ghost title */
+        .hero-text {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(72px, 16vw, 220px);
+            font-weight: 900;
+            text-align: center;
+            line-height: 0.85;
+            margin-bottom: clamp(60px, 10vw, 140px);
+            letter-spacing: -4px;
+            opacity: 0.15;
+            -webkit-text-stroke: 2px var(--white);
+            color: transparent;
+            user-select: none;
+        }
+
+        /* Section blocks */
+        .section-block {
+            display: flex;
+            gap: clamp(32px, 5vw, 80px);
+            margin-bottom: clamp(60px, 8vw, 160px);
+            align-items: center;
+        }
+
+        .section-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .image-box {
+            flex: 1.2;
+            overflow: hidden;
+            border-radius: 4px;
+            /* ✅ FIX: transition on wrapper, not the img alone */
+            transition: transform .5s ease;
+        }
+
+        .image-box:hover {
+            transform: scale(1.01);
+        }
+
+        .content-img {
+            width: 100%;
+            height: clamp(280px, 40vw, 560px);
+            object-fit: cover;
+            display: block;
+            transition: transform .55s cubic-bezier(.25, .46, .45, .94);
+        }
+
+        .image-box:hover .content-img {
+            transform: scale(1.06);
+        }
+
+        .text-box {
+            flex: 0.8;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 800;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(255, 255, 255, .4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        .body-copy {
+            font-size: clamp(15px, 1.6vw, 18px);
+            line-height: 1.85;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, .82);
+            font-weight: 300;
+        }
+
+        .body-copy:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ✅ FIX: "Apply" CTA button added to each section */
+        .apply-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 36px;
+            background: var(--white);
+            color: var(--brand-red);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .25s, color .25s, transform .2s;
+        }
+
+        .apply-btn:hover {
+            background: var(--off-white);
+            transform: translateY(-2px);
+        }
+
+        .apply-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Quote */
+        .quote-section {
+            padding: clamp(60px, 8vw, 120px) 0;
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 4vw, 52px);
+            font-style: italic;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            color: var(--white);
+        }
+
+        .quote-author {
+            font-size: clamp(12px, 1.2vw, 16px);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, .65);
+        }
+
+        /* ✅ FIX: Open Roles section added (was completely missing from original) */
+        .roles-section {
+            max-width: 900px;
+            margin: 0 auto clamp(60px, 8vw, 120px);
+        }
+
+        .roles-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 400;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .role-list {
+            list-style: none;
+        }
+
+        .role-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(16px, 2vw, 22px) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .2);
+            gap: 16px;
+            flex-wrap: wrap;
+            transition: padding-left .25s;
+            cursor: pointer;
+        }
+
+        .role-item:hover {
+            padding-left: 10px;
+        }
+
+        .role-item:first-child {
+            border-top: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .role-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(17px, 2vw, 22px);
+            font-weight: 400;
+        }
+
+        .role-meta {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .6);
+            letter-spacing: .5px;
+        }
+
+        .role-apply {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, .5);
+            padding: 8px 18px;
+            text-decoration: none;
+            transition: background .2s, border-color .2s;
+            white-space: nowrap;
+        }
+
+        .role-apply:hover {
+            background: rgba(255, 255, 255, .15);
+            border-color: var(--white);
+        }
+
+        /* ══════════════════════════════
+           FOOTER — white on red page
+        ══════════════════════════════ */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, .2);
+            padding: 28px clamp(20px, 5vw, 48px);
+        }
+
+        .footer-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, .8);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+
+        /* ══════════════════════════════
+           MODALS (white background — same as all pages)
+        ══════════════════════════════ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 8px;
+            padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 52px);
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            animation: modalIn .3s cubic-bezier(.34, 1.56, .64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.92) translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .modal-box h2 {
+            font-size: clamp(20px, 4vw, 26px);
+            margin-bottom: 14px;
+            color: #111;
+        }
+
+        .modal-box p,
+        .modal-box li {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .modal-box ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+            padding: 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--brand-red);
+        }
+
+        .modal-input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            margin-top: 14px;
+            outline: none;
+            color: #111;
+        }
+
+        .modal-input:focus {
+            border-color: var(--brand-red);
+        }
+
+        .modal-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 12px 28px;
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .modal-btn:hover {
+            opacity: .85;
+        }
+
+        .modal-btn.secondary {
+            background: #fff;
+            color: #111;
+            border: 1px solid #ddd;
+            margin-left: 8px;
+        }
+
+        .cookie-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cookie-row:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .toggle {
+            width: 42px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .25s;
+        }
+
+        .toggle.on {
+            background: var(--brand-red);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: left .25s;
+        }
+
+        .toggle.on::after {
+            left: 21px;
+        }
+
+        .connect-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .connect-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #111;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .connect-link:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+        }
+
+        .sitemap-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .sitemap-cols a {
+            text-decoration: none;
+            color: var(--brand-red);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .sitemap-cols a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: #111;
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            opacity: 0;
+            transition: all .3s;
+            z-index: 9999;
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+        @media (max-width: 1024px) {
+            .main-header {
+                padding: 0 32px;
+                height: 68px;
+            }
+
+            .main-nav,
+            .secondary-nav {
+                gap: 18px;
+                font-size: 15px;
+            }
+
+            .logo-container svg {
+                width: 160px;
+            }
+
+            footer {
+                padding: 24px 32px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-header {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            .main-nav,
+            .secondary-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo-container svg {
+                width: 140px;
+                height: 44px;
+            }
+
+            /* Stack sections vertically on mobile */
+            .section-block,
+            .section-block.reverse {
+                flex-direction: column;
+                gap: 28px;
+            }
+
+            .image-box {
+                width: 100%;
+            }
+
+            .text-box {
+                width: 100%;
+            }
+
+            .apply-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .careers-wrapper {
+                padding: 80px 20px 60px;
+            }
+
+            .hero-text {
+                letter-spacing: -2px;
+                margin-bottom: 48px;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            .footer-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .footer-nav {
+                gap: 16px;
+                justify-content: center;
+                font-size: 13px;
+            }
+
+            .modal-overlay {
+                align-items: flex-end;
+                padding: 0;
+            }
+
+            .modal-box {
+                border-radius: 14px 14px 0 0;
+                padding: 36px 22px 32px;
+            }
+
+            .modal-btn.secondary {
+                margin-left: 0;
+                margin-top: 8px;
+                display: block;
+            }
+
+            .connect-links {
+                flex-direction: column;
+            }
+
+            .connect-link {
+                justify-content: center;
+            }
+
+            .role-item {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .role-apply {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 0 16px;
+                height: 56px;
+            }
+
+            .careers-wrapper {
+                padding: 72px 16px 48px;
+            }
+
+            footer {
+                padding: 18px 16px;
+            }
+
+            .footer-nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HEADER ══ -->
+    <header class="main-header" id="mainHeader">
+        <nav class="main-nav" aria-label="Primary">
+            <a href="index.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="team.html">Team</a>
+            <a href="ideas.html">Intelligence</a>
+            <!-- ✅ FIX: Careers is now the active link (was Work highlighted in red) -->
+            <a href="careers.html" style="color:var(--brand-red)">Careers</a>
+        </nav>
+        <div class="logo-container">
+            <a href="index.html" aria-label="Archetype home">
+                <svg viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="75%" text-anchor="middle" fill="#cf0a2c" font-size="52"
+                        font-family="'Playfair Display',serif">Archetype</text>
+                </svg>
+            </a>
+        </div>
+        <nav class="secondary-nav" aria-label="Contact">
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Mobile drawer -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="ideas.html">Intelligence</a>
+        <a href="careers.html" style="color:var(--brand-red)">Careers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- ══ CAREERS BODY ══ -->
+    <div class="careers-wrapper">
+
+        <h1 class="hero-text" aria-hidden="true">CAREERS</h1>
+
+        <!-- Block 1 -->
+        <div class="section-block">
+            <div class="image-box">
+                <img src="https://images.pexels.com/photos/1595385/pexels-photo-1595385.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="content-img" alt="Creative Strategy" loading="lazy">
+            </div>
+            <div class="text-box">
+                <h2 class="section-title">The New Standard</h2>
+                <p class="body-copy">Archetype was founded on a singular principle: to make brands matter in a world
+                    that is increasingly indifferent. We don't just place ads; we build cultural landmarks.</p>
+                <p class="body-copy">We hire the "misfits"—the thinkers who see the world differently. We give you the
+                    canvas, the tools, and the total freedom to disrupt the status quo.</p>
+                <a class="apply-btn" href="form.html">View Open Roles</a>
+            </div>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="section-block reverse">
+            <div class="image-box">
+                <img src="https://images.pexels.com/photos/257904/pexels-photo-257904.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="content-img" alt="Diverse Team" loading="lazy">
+            </div>
+            <div class="text-box">
+                <h2 class="section-title">Radical Inclusion</h2>
+                <p class="body-copy">Great ideas don't have a specific look, origin, or background. They come from the
+                    collision of different perspectives and lived experiences.</p>
+                <p class="body-copy">We are committed to building a workforce that mirrors the diversity of the global
+                    audience we speak to every single day.</p>
+                <a class="apply-btn" href="form.html">Join Our Team</a>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <p class="quote-text">"Advertising is only evil when it advertises evil things. But a great idea? That's the
+                only currency that never devalues."</p>
+            <p class="quote-author">— Archetype Philosophy</p>
+        </div>
+
+        <!-- Block 3 — ✅ FIX: broken local image "image.png" replaced with a live Pexels URL -->
+        <div class="section-block">
+            <div class="image-box">
+                <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="content-img" alt="Digital Innovation" loading="lazy">
+            </div>
+            <div class="text-box">
+                <h2 class="section-title">Grow With Us</h2>
+                <p class="body-copy">Our mission is to inspire people and brands to make an impact. We believe the best
+                    way to do that is by fostering a community of inclusion.</p>
+                <p class="body-copy">Whether you are a data scientist, a copywriter, or a motion designer, your growth
+                    is our primary KPI. We invest in the person, not just the role.</p>
+                <a class="apply-btn" href="form.html">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- ✅ NEW: Open Roles section (was completely missing from original) -->
+        <div class="roles-section">
+            <h2 class="roles-title">Open Roles</h2>
+            <ul class="role-list">
+                <li class="role-item">
+                    <span class="role-name">Senior Creative Strategist</span>
+                    <span class="role-meta">Mumbai · Full-time</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+                <li class="role-item">
+                    <span class="role-name">Brand Experience Designer</span>
+                    <span class="role-meta">New York · Full-time</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+                <li class="role-item">
+                    <span class="role-name">Data & AdTech Analyst</span>
+                    <span class="role-meta">London · Full-time</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+                <li class="role-item">
+                    <span class="role-name">Motion Designer</span>
+                    <span class="role-meta">Remote · Contract</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+                <li class="role-item">
+                    <span class="role-name">Copywriter — Digital &amp; Social</span>
+                    <span class="role-meta">Mumbai · Full-time</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+                <li class="role-item">
+                    <span class="role-name">Account Director</span>
+                    <span class="role-meta">Singapore · Full-time</span>
+                    <a class="role-apply" href="form.html">Apply</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <div class="footer-details">
+            <nav class="footer-nav" aria-label="Legal">
+                <a onclick="openModal('privacy')">Privacy Policy</a>
+                <a onclick="openModal('cookie')">Cookie</a>
+            </nav>
+            <nav class="footer-nav" aria-label="Site links">
+                <a onclick="openModal('subscribe')">Subscribe</a>
+                <a onclick="openModal('connect')">Connect</a>
+                <a onclick="openModal('location')">Location</a>
+                <a onclick="openModal('sitemap')">Sitemap</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modal-privacy">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('privacy')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <p>Last updated: March 2026</p>
+            <p style="margin-top:12px">Archetype is committed to protecting your personal information. We collect only
+                what is necessary to provide our services and never sell your data to third parties.</p>
+            <ul>
+                <li>We collect contact information when you reach out to us.</li>
+                <li>Analytics data is collected anonymously to improve our website.</li>
+                <li>You may request deletion of your data at any time by emailing <strong>privacy@archetype.co</strong>.
+                </li>
+                <li>We use industry-standard encryption to protect all data in transit.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-cookie">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('cookie')">&times;</button>
+            <h2>Cookie Preferences</h2>
+            <p>Manage how we use cookies on this site.</p>
+            <div style="margin-top:18px">
+                <div class="cookie-row"><span class="cookie-label">Essential Cookies</span>
+                    <div class="toggle on" title="Required"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Analytics Cookies</span>
+                    <div class="toggle on" onclick="toggleCookie(this)"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Marketing Cookies</span>
+                    <div class="toggle" onclick="toggleCookie(this)"></div>
+                </div>
+            </div><button class="modal-btn" onclick="saveCookies()">Save Preferences</button><button
+                class="modal-btn secondary" onclick="acceptAllCookies()">Accept All</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-subscribe">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('subscribe')">&times;</button>
+            <h2>Stay in the Loop</h2>
+            <p>Get our latest thinking, reports, and campaign launches delivered to your inbox.</p><input
+                class="modal-input" type="text" id="sub-name" placeholder="Your name" autocomplete="name"><input
+                class="modal-input" type="email" id="sub-email" placeholder="Your email address" autocomplete="email"
+                style="margin-top:10px"><button class="modal-btn" onclick="handleSubscribe()"
+                style="margin-top:16px;width:100%">Subscribe</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-connect">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('connect')">&times;</button>
+            <h2>Connect With Us</h2>
+            <p>Follow Archetype across platforms for the latest work and ideas.</p>
+            <div class="connect-links"><a class="connect-link" href="https://instagram.com" target="_blank"
+                    rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a><a class="connect-link"
+                    href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>
+                    LinkedIn</a><a class="connect-link" href="https://twitter.com" target="_blank" rel="noopener"><i
+                        class="fa-brands fa-x-twitter"></i> X / Twitter</a><a class="connect-link"
+                    href="https://behance.net" target="_blank" rel="noopener"><i class="fa-brands fa-behance"></i>
+                    Behance</a></div>
+            <p style="margin-top:20px">Or email us at <strong>hello@archetype.co</strong></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-location">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('location')">&times;</button>
+            <h2>Our Offices</h2>
+            <p>Archetype operates globally across key creative hubs.</p>
+            <ul style="margin-top:14px;list-style:none;padding:0">
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Mumbai</strong> — Bandra Kurla
+                    Complex, Mumbai 400051</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>New York</strong> — 350 Fifth Avenue,
+                    New York, NY 10118</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>London</strong> — 1 Canada Square,
+                    Canary Wharf, E14 5AB</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Singapore</strong> — 1 Raffles Quay,
+                    Singapore 048583</li>
+                <li style="padding:8px 0"><strong>Dubai</strong> — Dubai Media City, UAE</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-sitemap">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('sitemap')">&times;</button>
+            <h2>Sitemap</h2>
+            <p>All pages on the Archetype website.</p>
+            <div class="sitemap-cols"><a href="index.html">Work</a><a href="about.html">About</a><a
+                    href="team.html">Team</a><a href="ideas.html">Intelligence</a><a href="careers.html">Careers</a><a
+                    href="contact.html">Contact</a></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* Scroll shadow */
+        window.addEventListener('scroll', () => document.getElementById('mainHeader').classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+        /* Hamburger */
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open'); hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+        }));
+
+        /* Modals */
+        function openModal(id) { document.getElementById('modal-' + id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { document.getElementById('modal-' + id).classList.remove('active'); document.body.style.overflow = ''; }
+        document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', function (e) { if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; } }));
+        document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; }); });
+
+        /* Cookies */
+        function toggleCookie(el) { el.classList.toggle('on'); }
+        function saveCookies() { closeModal('cookie'); showToast('Cookie preferences saved.'); }
+        function acceptAllCookies() { document.querySelectorAll('.toggle').forEach(t => t.classList.add('on')); closeModal('cookie'); showToast('All cookies accepted.'); }
+
+        /* Subscribe */
+        function handleSubscribe() {
+            const name = document.getElementById('sub-name').value.trim(), email = document.getElementById('sub-email').value.trim();
+            if (!name) { showToast('Please enter your name.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.'); return; }
+            closeModal('subscribe'); showToast(`Thanks, ${name}! You're subscribed.`);
+            document.getElementById('sub-name').value = document.getElementById('sub-email').value = '';
+        }
+
+        /* Toast */
+        let toastTimer;
+        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000); }
+    </script>
+</body>
+
+</html>

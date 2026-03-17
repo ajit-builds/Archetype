@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHETYPE | Leadership</title>
+
+    <!-- ✅ FIX: @import moved to proper <link> tags -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- ✅ FIX: Font Awesome added (was missing) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ══════════════════════════════
+           RESET & VARIABLES
+        ══════════════════════════════ */
+        :root {
+            --brand-red: #cf0a2c;
+            --ink-color: #111111;
+            --bg-color: #ffffff;
+            --grey: #666666;
+            --light-grey: #f4f4f4;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--ink-color);
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════
+           HEADER
+        ══════════════════════════════ */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 200;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 48px;
+            height: 80px;
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .main-header.scrolled {
+            border-color: #eee;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .06);
+        }
+
+        .logo-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .logo-container svg {
+            width: 200px;
+            height: 56px;
+            display: block;
+        }
+
+        .main-nav,
+        .secondary-nav {
+            display: flex;
+            gap: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .main-nav a,
+        .secondary-nav a {
+            text-decoration: none;
+            color: var(--ink-color);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover,
+        .secondary-nav a:hover {
+            color: var(--brand-red);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 300;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--ink-color);
+            border-radius: 2px;
+            transition: all .3s;
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile drawer */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 250;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            pointer-events: none;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: color .2s, opacity .3s, transform .3s;
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open a:nth-child(1) {
+            transition-delay: .05s
+        }
+
+        .mobile-menu.open a:nth-child(2) {
+            transition-delay: .10s
+        }
+
+        .mobile-menu.open a:nth-child(3) {
+            transition-delay: .15s
+        }
+
+        .mobile-menu.open a:nth-child(4) {
+            transition-delay: .20s
+        }
+
+        .mobile-menu.open a:nth-child(5) {
+            transition-delay: .25s
+        }
+
+        .mobile-menu.open a:nth-child(6) {
+            transition-delay: .30s
+        }
+
+        .mobile-menu a:hover {
+            color: var(--brand-red);
+        }
+
+        /* ══════════════════════════════
+           PAGE BODY
+        ══════════════════════════════ */
+        .page-body {
+            margin-top: 80px;
+        }
+
+        .page-intro {
+            padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 48px) clamp(20px, 3vw, 40px);
+        }
+
+        .page-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 72px);
+            line-height: 1.05;
+            font-weight: 700;
+        }
+
+        .page-intro p {
+            max-width: 600px;
+            color: #666;
+            margin-top: 20px;
+            font-size: clamp(15px, 2vw, 18px);
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════
+           TEAM GRID
+        ══════════════════════════════ */
+        .team_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 48px) clamp(40px, 6vw, 80px);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team_card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, .06);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
+            display: flex;
+            flex-direction: column;
+            transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+        }
+
+        .team_card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(207, 10, 44, .12);
+            border-color: rgba(207, 10, 44, .25);
+        }
+
+        .image_wrapper {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team_image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            filter: grayscale(100%);
+            transition: filter .4s ease, transform .4s ease;
+        }
+
+        .team_card:hover .team_image {
+            filter: grayscale(0%);
+            transform: scale(1.04);
+        }
+
+        .card_content {
+            padding: 24px;
+            background: #fff;
+        }
+
+        .member_name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: var(--ink-color);
+        }
+
+        .member_role {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-red);
+            font-weight: 600;
+        }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        footer {
+            border-top: 1px solid #eee;
+            padding: 28px 48px;
+            margin-top: 40px;
+        }
+
+        .footer-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: var(--ink-color);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--brand-red);
+        }
+
+        /* ══════════════════════════════
+           MODALS (shared with index)
+        ══════════════════════════════ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 8px;
+            padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 52px);
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            animation: modalIn .3s cubic-bezier(.34, 1.56, .64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.92) translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .modal-box h2 {
+            font-size: clamp(20px, 4vw, 26px);
+            margin-bottom: 14px;
+            color: var(--ink-color);
+        }
+
+        .modal-box p,
+        .modal-box li {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .modal-box ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+            padding: 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--brand-red);
+        }
+
+        .modal-input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            margin-top: 14px;
+            outline: none;
+        }
+
+        .modal-input:focus {
+            border-color: var(--brand-red);
+        }
+
+        .modal-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 12px 28px;
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .modal-btn:hover {
+            opacity: .85;
+        }
+
+        .modal-btn.secondary {
+            background: #fff;
+            color: var(--ink-color);
+            border: 1px solid #ddd;
+            margin-left: 8px;
+        }
+
+        .cookie-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cookie-row:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .toggle {
+            width: 42px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .25s;
+        }
+
+        .toggle.on {
+            background: var(--brand-red);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: left .25s;
+        }
+
+        .toggle.on::after {
+            left: 21px;
+        }
+
+        .connect-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .connect-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .connect-link:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+        }
+
+        .sitemap-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .sitemap-cols a {
+            text-decoration: none;
+            color: var(--brand-red);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .sitemap-cols a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: var(--ink-color);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            opacity: 0;
+            transition: all .3s;
+            z-index: 9999;
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+        @media (max-width: 1024px) {
+            .main-header {
+                padding: 0 32px;
+                height: 68px;
+            }
+
+            .main-nav,
+            .secondary-nav {
+                gap: 18px;
+                font-size: 15px;
+            }
+
+            .logo-container svg {
+                width: 160px;
+            }
+
+            .page-body {
+                margin-top: 68px;
+            }
+
+            footer {
+                padding: 24px 32px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .main-header {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            .main-nav,
+            .secondary-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo-container svg {
+                width: 140px;
+                height: 44px;
+            }
+
+            .page-body {
+                margin-top: 60px;
+            }
+
+            .team_grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                padding: 16px 16px 48px;
+            }
+
+            .image_wrapper {
+                height: 220px;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            .footer-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .footer-nav {
+                gap: 16px;
+                justify-content: center;
+                font-size: 13px;
+            }
+
+            .modal-overlay {
+                align-items: flex-end;
+                padding: 0;
+            }
+
+            .modal-box {
+                border-radius: 14px 14px 0 0;
+                padding: 36px 22px 32px;
+            }
+
+            .modal-btn.secondary {
+                margin-left: 0;
+                margin-top: 8px;
+                display: block;
+            }
+
+            .connect-links {
+                flex-direction: column;
+            }
+
+            .connect-link {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 0 16px;
+                height: 56px;
+            }
+
+            .page-body {
+                margin-top: 56px;
+            }
+
+            .team_grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .image_wrapper {
+                height: 280px;
+            }
+
+            footer {
+                padding: 18px 16px;
+            }
+
+            .footer-nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header" id="mainHeader">
+        <nav class="main-nav" aria-label="Primary">
+            <a href="index.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="team.html" style="color:var(--brand-red)">Team</a>
+            <a href="ideas.html">Intelligence</a>
+            <a href="careers.html">Careers</a>
+        </nav>
+        <div class="logo-container">
+            <a href="index.html" aria-label="Archetype home">
+                <svg viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="75%" text-anchor="middle" fill="#cf0a2c" font-size="52"
+                        font-family="'Playfair Display',serif">Archetype</text>
+                </svg>
+            </a>
+        </div>
+        <nav class="secondary-nav" aria-label="Contact">
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Mobile drawer -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="team.html" style="color:var(--brand-red)">Team</a>
+        <a href="ideas.html">Intelligence</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- PAGE BODY -->
+    <div class="page-body">
+
+        <div class="page-intro">
+            <h2>The Architects.</h2>
+            <p>We are a collective of thinkers, builders, and students defining the next era of creative work.</p>
+        </div>
+
+        <div class="team_grid">
+
+
+             <div class="team_card">
+                <div class="image_wrapper">
+                    <img src="https://i.pinimg.com/1200x/1e/6a/32/1e6a322f4a463b1fd9c6b890f9bb0d80.jpg" class="team_image" alt="Lelouch VI Briantia" loading="lazy">
+                </div>
+                <div class="card_content">
+                    <h4 class="member_name">Lelouch VI Briantia</h4>
+                    <p class="member_role">Global Operations Lead </p>
+                </div>
+            </div>
+            <!-- ✅ FIX: alt text corrected to match actual name (was "Aarav Patel") -->
+            <div class="team_card">
+                <div class="image_wrapper">
+                    <img src="https://i.pinimg.com/736x/3a/73/f3/3a73f33f633b4b06249f5342ad21b331.jpg"
+                        class="team_image" alt="Morai" loading="lazy">
+                </div>
+                <div class="card_content">
+                    <h4 class="member_name">Morai</h4>
+                    <p class="member_role">Technical Officer</p>
+                </div>
+            </div>
+
+            <!-- ✅ FIX: alt text corrected to match actual name (was "Ishaan Sharma") -->
+            <div class="team_card">
+                <div class="image_wrapper">
+                    <img src="https://i.pinimg.com/736x/5c/1c/3a/5c1c3ace8131a6f6fbd2acd883743a9b.jpg"
+                        class="team_image" alt="Aizen Sosuke" loading="lazy">
+                </div>
+                <div class="card_content">
+                    <h4 class="member_name">Aizen Sosuke</h4>
+                    <p class="member_role">Director of Strategy</p>
+                </div>
+            </div>
+
+            <!-- ✅ FIX: alt text corrected to match actual name (was "Rohan Mehta") -->
+            <div class="team_card">
+                <div class="image_wrapper">
+                    <img src="https://i.pinimg.com/736x/db/cd/94/dbcd94ded0e8331d0aa1016ca7743f93.jpg"
+                        class="team_image" alt="Toji Zenin" loading="lazy">
+                </div>
+                <div class="card_content">
+                    <h4 class="member_name">Toji Zenin</h4>
+                    <p class="member_role">Chief Executive OfficerChief</p>
+                </div>
+            </div>
+
+           
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-details">
+            <nav class="footer-nav" aria-label="Legal">
+                <a onclick="openModal('privacy')">Privacy Policy</a>
+                <a onclick="openModal('cookie')">Cookie</a>
+            </nav>
+            <nav class="footer-nav" aria-label="Site links">
+                <a onclick="openModal('subscribe')">Subscribe</a>
+                <a onclick="openModal('connect')">Connect</a>
+                <a onclick="openModal('location')">Location</a>
+                <a onclick="openModal('sitemap')">Sitemap</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modal-privacy">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('privacy')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <p>Last updated: March 2026</p>
+            <p style="margin-top:12px">Archetype is committed to protecting your personal information. We collect only
+                what is necessary to provide our services and never sell your data to third parties.</p>
+            <ul>
+                <li>We collect contact information when you reach out to us.</li>
+                <li>Analytics data is collected anonymously to improve our website.</li>
+                <li>You may request deletion of your data at any time by emailing <strong>privacy@archetype.co</strong>.
+                </li>
+                <li>We use industry-standard encryption to protect all data in transit.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-cookie">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('cookie')">&times;</button>
+            <h2>Cookie Preferences</h2>
+            <p>Manage how we use cookies on this site.</p>
+            <div style="margin-top:18px">
+                <div class="cookie-row"><span class="cookie-label">Essential Cookies</span>
+                    <div class="toggle on" title="Required"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Analytics Cookies</span>
+                    <div class="toggle on" onclick="toggleCookie(this)"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Marketing Cookies</span>
+                    <div class="toggle" onclick="toggleCookie(this)"></div>
+                </div>
+            </div><button class="modal-btn" onclick="saveCookies()">Save Preferences</button><button
+                class="modal-btn secondary" onclick="acceptAllCookies()">Accept All</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-subscribe">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('subscribe')">&times;</button>
+            <h2>Stay in the Loop</h2>
+            <p>Get our latest thinking, reports, and campaign launches delivered to your inbox.</p><input
+                class="modal-input" type="text" id="sub-name" placeholder="Your name" autocomplete="name"><input
+                class="modal-input" type="email" id="sub-email" placeholder="Your email address" autocomplete="email"
+                style="margin-top:10px"><button class="modal-btn" onclick="handleSubscribe()"
+                style="margin-top:16px;width:100%">Subscribe</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-connect">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('connect')">&times;</button>
+            <h2>Connect With Us</h2>
+            <p>Follow Archetype across platforms for the latest work and ideas.</p>
+            <div class="connect-links"><a class="connect-link" href="https://instagram.com" target="_blank"
+                    rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a><a class="connect-link"
+                    href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>
+                    LinkedIn</a><a class="connect-link" href="https://twitter.com" target="_blank" rel="noopener"><i
+                        class="fa-brands fa-x-twitter"></i> X / Twitter</a><a class="connect-link"
+                    href="https://behance.net" target="_blank" rel="noopener"><i class="fa-brands fa-behance"></i>
+                    Behance</a></div>
+            <p style="margin-top:20px">Or email us at <strong>hello@archetype.co</strong></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-location">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('location')">&times;</button>
+            <h2>Our Offices</h2>
+            <p>Archetype operates globally across key creative hubs.</p>
+            <ul style="margin-top:14px;list-style:none;padding:0">
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Mumbai</strong> — Bandra Kurla
+                    Complex, Mumbai 400051</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>New York</strong> — 350 Fifth Avenue,
+                    New York, NY 10118</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>London</strong> — 1 Canada Square,
+                    Canary Wharf, E14 5AB</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Singapore</strong> — 1 Raffles Quay,
+                    Singapore 048583</li>
+                <li style="padding:8px 0"><strong>Dubai</strong> — Dubai Media City, UAE</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-sitemap">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('sitemap')">&times;</button>
+            <h2>Sitemap</h2>
+            <p>All pages on the Archetype website.</p>
+            <div class="sitemap-cols"><a href="index.html">Work</a><a href="about.html">About</a><a
+                    href="team.html">Team</a><a href="ideas.html">Intelligence</a><a href="careers.html">Careers</a><a
+                    href="contact.html">Contact</a></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* Scroll shadow */
+        window.addEventListener('scroll', () => document.getElementById('mainHeader').classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+        /* Hamburger */
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open'); hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+        }));
+
+        /* Modals */
+        function openModal(id) { document.getElementById('modal-' + id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { document.getElementById('modal-' + id).classList.remove('active'); document.body.style.overflow = ''; }
+        document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', function (e) { if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; } }));
+        document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; }); });
+
+        /* Cookies */
+        function toggleCookie(el) { el.classList.toggle('on'); }
+        function saveCookies() { closeModal('cookie'); showToast('Cookie preferences saved.'); }
+        function acceptAllCookies() { document.querySelectorAll('.toggle').forEach(t => t.classList.add('on')); closeModal('cookie'); showToast('All cookies accepted.'); }
+
+        /* Subscribe */
+        function handleSubscribe() {
+            const name = document.getElementById('sub-name').value.trim(), email = document.getElementById('sub-email').value.trim();
+            if (!name) { showToast('Please enter your name.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.'); return; }
+            closeModal('subscribe'); showToast(`Thanks, ${name}! You're subscribed.`);
+            document.getElementById('sub-name').value = document.getElementById('sub-email').value = '';
+        }
+
+        /* Toast */
+        let toastTimer;
+        function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000); }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archetype</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Cinzel:wght@400;700&family=DM+Sans:ital,wght@0,700;1,700&family=Great+Vibes&family=Inter:wght@300;400;800;900&family=Lora:ital@1&family=Montserrat:wght@900&family=Playfair+Display:ital,wght@0,400;0,600;1,600&family=Righteous&family=Space+Grotesk:wght@700&family=Syne:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ══════════════════════════════
+           RESET & VARIABLES
+        ══════════════════════════════ */
+        :root {
+            --brand-red: #cf0a2c;
+            --bg-color: #f9f9f9;
+            --ink-color: #111111;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--ink-color);
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════
+           HEADER
+        ══════════════════════════════ */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 200;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 48px;
+            height: 80px;
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .main-header.scrolled {
+            border-color: #eee;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .06);
+        }
+
+        .logo-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .logo-container svg {
+            width: 200px;
+            height: 56px;
+            display: block;
+        }
+
+        .main-nav,
+        .secondary-nav {
+            display: flex;
+            gap: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 500;
+            list-style: none;
+        }
+
+        .main-nav a,
+        .secondary-nav a {
+            text-decoration: none;
+            color: var(--ink-color);
+            transition: color .2s;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover,
+        .secondary-nav a:hover {
+            color: var(--brand-red);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 300;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--ink-color);
+            border-radius: 2px;
+            transition: all .3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile drawer */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 250;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            pointer-events: none;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: 600;
+            letter-spacing: .5px;
+            transition: color .2s, opacity .3s, transform .3s;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open a:nth-child(1) {
+            transition-delay: .05s;
+        }
+
+        .mobile-menu.open a:nth-child(2) {
+            transition-delay: .10s;
+        }
+
+        .mobile-menu.open a:nth-child(3) {
+            transition-delay: .15s;
+        }
+
+        .mobile-menu.open a:nth-child(4) {
+            transition-delay: .20s;
+        }
+
+        .mobile-menu.open a:nth-child(5) {
+            transition-delay: .25s;
+        }
+
+        .mobile-menu.open a:nth-child(6) {
+            transition-delay: .30s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--brand-red);
+        }
+
+        /* White gradient below header */
+        .white-blur {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0) 100%);
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* ══════════════════════════════
+           SEARCH TRIGGER ROW
+        ══════════════════════════════ */
+        .magnifying-glass {
+            margin-top: 96px;
+            height: 50px;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            color: #999;
+            font-size: 18px;
+            cursor: pointer;
+            width: fit-content;
+            transition: color .2s;
+        }
+
+        .magnifying-glass:hover {
+            color: var(--brand-red);
+        }
+
+        /* ══════════════════════════════
+           MAIN CONTENT
+        ══════════════════════════════ */
+        .main-content {
+            padding: 0 48px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: clamp(18px, 2.5vw, 30px);
+            letter-spacing: 2px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: clamp(40px, 6vw, 80px);
+        }
+
+        /* Logo grid */
+        .logo__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px 32px;
+            max-width: 1400px;
+            margin: 0 auto clamp(40px, 6vw, 80px);
+            align-items: center;
+            justify-items: center;
+        }
+
+        .logo__item {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform .3s ease;
+        }
+
+        .logo__item:hover {
+            transform: scale(1.06);
+        }
+
+        .logo__item svg {
+            width: 100%;
+            max-width: 180px;
+            height: 60px;
+        }
+
+        /* Masonry gallery */
+        .image-gallery {
+            column-count: 4;
+            column-gap: 16px;
+        }
+
+        .image {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            cursor: pointer;
+            break-inside: avoid;
+            margin-bottom: 16px;
+            border-radius: 4px;
+        }
+
+        .image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform .55s cubic-bezier(.25, .46, .45, .94);
+            filter: grayscale(10%);
+        }
+
+        .image:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .hover-info {
+            position: absolute;
+            inset: 0;
+            background: rgba(207, 10, 44, .9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity .35s ease;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .image:hover .hover-info {
+            opacity: 1;
+        }
+
+        .hover-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(13px, 1.6vw, 22px);
+            margin-bottom: 8px;
+            transform: translateY(16px);
+            transition: transform .35s ease .08s;
+        }
+
+        .hover-info p {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(10px, .9vw, 13px);
+            line-height: 1.5;
+            font-weight: 300;
+            transform: translateY(16px);
+            transition: transform .35s ease .15s;
+        }
+
+        .image:hover .hover-info h3,
+        .image:hover .hover-info p {
+            transform: translateY(0);
+        }
+
+        /* Touch — always show caption as gradient */
+        @media (hover: none) {
+            .hover-info {
+                opacity: 1;
+                background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, 0) 60%);
+                justify-content: flex-end;
+                padding: 12px;
+            }
+
+            .hover-info h3 {
+                transform: none;
+                font-size: 12px;
+                margin-bottom: 0;
+            }
+
+            .hover-info p {
+                display: none;
+            }
+
+            .image:hover img {
+                transform: none;
+            }
+        }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        footer {
+            border-top: 1px solid #eee;
+            padding: 28px 48px;
+        }
+
+        .footer-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: var(--ink-color);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--brand-red);
+        }
+
+        /* ══════════════════════════════
+           MODALS
+        ══════════════════════════════ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 8px;
+            padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 52px);
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            animation: modalIn .3s cubic-bezier(.34, 1.56, .64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.92) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-box h2 {
+            font-size: clamp(20px, 4vw, 26px);
+            margin-bottom: 14px;
+            color: var(--ink-color);
+        }
+
+        .modal-box p,
+        .modal-box li {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .modal-box ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+            padding: 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--brand-red);
+        }
+
+        .modal-input {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            margin-top: 14px;
+            outline: none;
+            /* -webkit-appearance: none; */
+        }
+
+        .modal-input:focus {
+            border-color: var(--brand-red);
+        }
+
+        .modal-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 12px 28px;
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .modal-btn:hover {
+            opacity: .85;
+        }
+
+        .modal-btn.secondary {
+            background: #fff;
+            color: var(--ink-color);
+            border: 1px solid #ddd;
+            margin-left: 8px;
+        }
+
+        .cookie-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cookie-row:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .toggle {
+            width: 42px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .25s;
+        }
+
+        .toggle.on {
+            background: var(--brand-red);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: left .25s;
+        }
+
+        .toggle.on::after {
+            left: 21px;
+        }
+
+        .connect-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .connect-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--ink-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .connect-link:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+        }
+
+        .sitemap-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .sitemap-cols a {
+            text-decoration: none;
+            color: var(--brand-red);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .sitemap-cols a:hover {
+            text-decoration: underline;
+        }
+
+        /* ══════════════════════════════
+           SEARCH OVERLAY
+        ══════════════════════════════ */
+        .search-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, .97);
+            z-index: 998;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .search-overlay.active {
+            display: flex;
+        }
+
+        .search-overlay input {
+            width: 100%;
+            max-width: 640px;
+            border: none;
+            border-bottom: 2px solid var(--ink-color);
+            font-size: clamp(22px, 5vw, 36px);
+            font-family: 'Playfair Display', serif;
+            padding: 10px 0;
+            outline: none;
+            background: transparent;
+            color: var(--ink-color);
+        }
+
+        .search-overlay input::placeholder {
+            color: #ccc;
+        }
+
+        .search-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #888;
+            padding: 4px;
+        }
+
+        .search-close:hover {
+            color: var(--brand-red);
+        }
+
+        .search-hint {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 14px;
+        }
+
+        /* ══════════════════════════════
+           TOAST
+        ══════════════════════════════ */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: var(--ink-color);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            opacity: 0;
+            transition: all .3s;
+            z-index: 9999;
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+
+        /* Large desktop 1400px+ → 5 columns */
+        @media (min-width: 1400px) {
+
+            .main-header,
+            footer {
+                padding-left: 64px;
+                padding-right: 64px;
+            }
+
+            .main-content {
+                padding: 0 64px 80px;
+            }
+
+            .magnifying-glass {
+                padding: 0 64px;
+            }
+
+            .image-gallery {
+                column-count: 5;
+            }
+        }
+
+        /* Tablet landscape 768–1024px → 3 cols */
+        @media (max-width: 1024px) {
+            .main-header {
+                padding: 0 32px;
+                height: 68px;
+            }
+
+            .white-blur {
+                top: 68px;
+            }
+
+            .magnifying-glass {
+                margin-top: 82px;
+                padding: 0 32px;
+            }
+
+            .main-content {
+                padding: 0 32px 64px;
+            }
+
+            footer {
+                padding: 24px 32px;
+            }
+
+            .main-nav,
+            .secondary-nav {
+                gap: 18px;
+                font-size: 15px;
+            }
+
+            .logo-container svg {
+                width: 160px;
+            }
+
+            .logo__grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 36px 24px;
+            }
+
+            .image-gallery {
+                column-count: 3;
+            }
+        }
+
+        /* Tablet portrait / large mobile < 768px → hamburger, 2 cols */
+        @media (max-width: 767px) {
+            .main-header {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            .white-blur {
+                top: 60px;
+                height: 40px;
+            }
+
+            .magnifying-glass {
+                margin-top: 74px;
+                padding: 0 20px;
+                font-size: 16px;
+                height: 40px;
+            }
+
+            .main-content {
+                padding: 0 16px 52px;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            /* Hide desktop navs, show hamburger */
+            .main-nav,
+            .secondary-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo-container svg {
+                width: 140px;
+                height: 44px;
+            }
+
+            .logo__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 16px;
+            }
+
+            .image-gallery {
+                column-count: 2;
+                column-gap: 10px;
+            }
+
+            .image {
+                margin-bottom: 10px;
+            }
+
+            .section-title {
+                margin-bottom: 32px;
+            }
+
+            .footer-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .footer-nav {
+                gap: 16px;
+                justify-content: center;
+                font-size: 13px;
+            }
+
+            /* Modal slides up from bottom on mobile */
+            .modal-overlay {
+                align-items: flex-end;
+                padding: 0;
+            }
+
+            .modal-box {
+                border-radius: 14px 14px 0 0;
+                padding: 36px 22px 32px;
+            }
+
+            .modal-btn.secondary {
+                margin-left: 0;
+                margin-top: 8px;
+                display: block;
+            }
+
+            .connect-links {
+                flex-direction: column;
+            }
+
+            .connect-link {
+                justify-content: center;
+            }
+        }
+
+        /* Mobile < 480px → single col gallery */
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 0 16px;
+                height: 56px;
+            }
+
+            .white-blur {
+                top: 56px;
+                height: 32px;
+            }
+
+            .magnifying-glass {
+                margin-top: 68px;
+                padding: 0 16px;
+            }
+
+            .main-content {
+                padding: 0 12px 40px;
+            }
+
+            footer {
+                padding: 18px 16px;
+            }
+
+            .logo-container svg {
+                width: 120px;
+                height: 38px;
+            }
+
+            .logo__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px 10px;
+            }
+
+            .logo__item svg {
+                max-width: 140px;
+                height: 48px;
+            }
+
+            .image-gallery {
+                column-count: 1;
+            }
+
+            .image {
+                margin-bottom: 10px;
+            }
+
+            .footer-nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .search-overlay input {
+                font-size: 20px;
+            }
+
+            .search-hint {
+                display: none;
+            }
+        }
+
+        /* Very small < 360px */
+        @media (max-width: 360px) {
+            .main-header {
+                padding: 0 12px;
+            }
+
+            .main-content {
+                padding: 0 8px 32px;
+            }
+
+            footer {
+                padding: 14px 12px;
+            }
+
+            .logo__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo__item svg {
+                max-width: 200px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header" id="mainHeader">
+        <nav class="main-nav" aria-label="Primary navigation">
+            <a href="index.html" style="color:var(--brand-red)">Work</a>
+            <a href="about.html">About</a>
+            <a href="team.html">Team</a>
+            <a href="ideas.html">Intelligence</a>
+            <a href="careers.html">Careers</a>
+        </nav>
+
+        <div class="logo-container">
+            <a href="index.html" aria-label="Archetype home">
+                <svg viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50%" y="75%" text-anchor="middle" fill="#cf0a2c" font-size="52"
+                        font-family="'Playfair Display',serif">Archetype</text>
+                </svg>
+            </a>
+        </div>
+
+        <nav class="secondary-nav" aria-label="Contact">
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="white-blur" aria-hidden="true"></div>
+
+    <!-- Mobile menu drawer -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="index.html" style="color:var(--brand-red)">Work</a>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="ideas.html">Intelligence</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Search trigger -->
+    <div class="magnifying-glass" id="searchTrigger" role="button" tabindex="0" aria-label="Open search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <h1 class="section-title">Our Work</h1>
+
+        <!-- Client Logos -->
+        <div class="logo__grid">
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="50%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Syne',sans-serif" font-weight="800" font-size="40"
+                        fill="#111">ELEVEN.</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="50" fill="#111">pure
+                        oat?</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <path d="M40 30 Q40 10 55 20 Q65 10 70 25 Q80 25 80 40 Q80 50 60 50 Q40 50 40 30" fill="#111" />
+                    <text x="90" y="42" font-family="'DM Sans',sans-serif" font-weight="700" font-size="32"
+                        fill="#111">jump</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <rect x="20" y="10" width="40" height="40" rx="5" stroke="#111" stroke-width="8" fill="none" />
+                    <rect x="32" y="22" width="16" height="16" rx="2" fill="#111" /><text x="75" y="42"
+                        font-family="'Inter',sans-serif" font-weight="600" font-size="34" letter-spacing="-1"
+                        fill="#111">Boxed</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <path d="M35 5 L60 20 L60 45 L35 60 L10 45 L10 20 Z" fill="#111" />
+                    <circle cx="35" cy="32" r="12" fill="#f7f5f0" />
+                    <rect x="28" y="28" width="14" height="8" fill="#111" /><text x="75" y="40"
+                        font-family="'Montserrat',sans-serif" font-weight="900" font-size="30" fill="#111">hive</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 80"><text x="50%" y="35%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Inter',sans-serif" font-weight="800" font-size="28"
+                        fill="#111">Redwood</text><text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle"
+                        font-family="'Inter',sans-serif" font-weight="300" font-size="24"
+                        fill="#111">Cabins</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <path d="M20 5 h160 l-20 50 h-160 Z" fill="#111" /><text x="90" y="42" text-anchor="middle"
+                        font-family="'Righteous',cursive" font-size="32" fill="#f7f5f0" letter-spacing="4">VELO</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Inter',sans-serif" font-weight="600" font-size="20"
+                        letter-spacing="6" fill="#111">HORIZON</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <rect x="10" y="10" width="60" height="40" rx="10" fill="#111" />
+                    <polygon points="32,18 32,42 55,30" fill="#f7f5f0" /><text x="80" y="42"
+                        font-family="'Inter',sans-serif" font-weight="700" font-size="32" letter-spacing="-1"
+                        fill="#111">Stream</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Cinzel',serif" font-weight="700" font-size="36"
+                        fill="#111">OAK&amp;IRON</text>
+                    <line x1="20" y1="15" x2="180" y2="15" stroke="#111" stroke-width="2" />
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="48"
+                        fill="#111">so.co™</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 80"><text x="50%" y="40%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Inter',sans-serif" font-weight="900" font-size="34"
+                        letter-spacing="-1" fill="#111">URBAN</text><text x="50%" y="80%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Inter',sans-serif" font-weight="900" font-size="34"
+                        letter-spacing="-1" fill="#111">CORE</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Playfair Display',serif" font-style="italic" font-size="42"
+                        fill="#111">lumina</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="60%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Great Vibes',cursive" font-size="54"
+                        fill="#111">Whimsy</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <path d="M20 10 L40 10 L30 50 L10 50 Z" fill="#111" />
+                    <path d="M45 10 L55 10 L50 30 L40 30 Z" fill="#111" />
+                    <path d="M52 35 L62 35 L58 50 L48 50 Z" fill="#111" /><text x="75" y="42"
+                        font-family="'Montserrat',sans-serif" font-weight="900" font-style="italic" font-size="30"
+                        fill="#111">MACH</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <circle cx="40" cy="30" r="15" fill="#111" />
+                    <circle cx="60" cy="30" r="15" fill="#111" opacity="0.7" />
+                    <circle cx="80" cy="30" r="15" fill="#111" opacity="0.4" /><text x="110" y="40"
+                        font-family="'Inter',sans-serif" font-weight="300" font-size="30" fill="#111">echo</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="monospace" font-weight="bold" font-size="32"
+                        letter-spacing="-2" fill="#111">//root_</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60"><text x="50%" y="55%" dominant-baseline="middle"
+                        text-anchor="middle" font-family="'Abril Fatface',cursive" font-size="38" letter-spacing="1"
+                        fill="#111">VELVET</text></svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <path d="M40 50 Q40 10 70 10 Q70 30 50 30 Q70 30 70 50" fill="none" stroke="#111" stroke-width="4"
+                        stroke-linecap="round" /><text x="80" y="42" font-family="'Lora',serif" font-style="italic"
+                        font-size="34" fill="#111">bloom.</text>
+                </svg></div>
+            <div class="logo__item"><svg viewBox="0 0 200 60">
+                    <rect x="20" y="10" width="20" height="40" fill="#111" />
+                    <rect x="45" y="10" width="20" height="40" fill="#111" />
+                    <rect x="70" y="10" width="20" height="40" fill="#111" /><text x="105" y="42"
+                        font-family="'Montserrat',sans-serif" font-weight="900" font-size="36" letter-spacing="1"
+                        fill="#111">IRON</text>
+                </svg></div>
+        </div>
+
+        <!-- Image Gallery -->
+        <section class="image-gallery" aria-label="Campaign portfolio">
+            <div class="image"><img
+                    src="https://campaignsoftheworld.com/wp-content/uploads/2022/09/Yoox-The-Most-Exclusive-Collection.jpeg"
+                    alt="Yoox Campaign" loading="lazy">
+                <div class="hover-info">
+                    <h3>YOOX Exclusive</h3>
+                    <p>Redefining luxury e-commerce with a campaign that speaks the language of desire.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://smartyads.com/storage/uploads/2021/august/nike-brand-advertising.png"
+                    alt="Nike Branding" loading="lazy">
+                <div class="hover-info">
+                    <h3>Nike Motion</h3>
+                    <p>Capturing the kinetic energy of sport through bold typography.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://freemockupzone.com/wp-content/uploads/2018/09/Free-Brand-Advertising-Digital-AD-Mockup-PSD.jpg"
+                    alt="Digital Campaign" loading="lazy">
+                <div class="hover-info">
+                    <h3>Digital Frontiers</h3>
+                    <p>A multi-platform experience designed to engage users across every touchpoint.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://53.fs1.hubspotusercontent-na1.net/hubfs/53/best-ad-campaigns-7-20240904-129648.webp"
+                    alt="Creative Ad" loading="lazy">
+                <div class="hover-info">
+                    <h3>HubSpot Growth</h3>
+                    <p>Turning complex data into compelling visual narratives.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://cdn.create.vista.com/downloads/4e430eef-0d2a-4c99-85e8-7368227fbc77_1024.jpeg"
+                    alt="Design Layout" loading="lazy">
+                <div class="hover-info">
+                    <h3>Vista Design</h3>
+                    <p>Empowering creators with tools that make professional design accessible.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://mbluxury1.s3.amazonaws.com/2023/03/29161907/Luxury-Ads.jpg"
+                    alt="Luxury Campaign" loading="lazy">
+                <div class="hover-info">
+                    <h3>Timeless Elegance</h3>
+                    <p>A heritage campaign bridging the gap between tradition and modernity.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://www.818agency.com/wp-content/uploads/2015/11/net-a-porter-1.jpg"
+                    alt="Net-a-Porter" loading="lazy">
+                <div class="hover-info">
+                    <h3>The Edit</h3>
+                    <p>Curating the season's essential looks for the world's premier fashion destination.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://jingdaily.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Ff8lauh0h%2Fproduction%2Fa93122b2308f0e52229d31dd7837b48a0bfe608e-1600x1067.jpg%3Fq%3D90%26fit%3Dmax%26auto%3Dformat&w=3840&q=90"
+                    alt="Luxury Fashion" loading="lazy">
+                <div class="hover-info">
+                    <h3>Eastern Lux</h3>
+                    <p>Decoding the nuance of the Asian luxury market.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://www.instamojo.com/blog/wp-content/uploads/2023/11/Chai-Point-1024x475.png"
+                    alt="Beverage Branding" loading="lazy">
+                <div class="hover-info">
+                    <h3>Daily Rituals</h3>
+                    <p>Elevating the tea break into a moment of mindfulness.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/originals/d8/23/fb/d823fbc4954d0474aad6d93c751ea265.png"
+                    alt="Art Direction" loading="lazy">
+                <div class="hover-info">
+                    <h3>Visual Discovery</h3>
+                    <p>Celebrating the serendipity of finding inspiration.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://licenceindia.s3.ap-south-1.amazonaws.com/s3fs-public/inline-images/Untitled%20design%20-%202025-12-29T182932.750.jpg"
+                    alt="Brand Licensing" loading="lazy">
+                <div class="hover-info">
+                    <h3>Brand Expansion</h3>
+                    <p>Extending brand equity into new and unexpected categories.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://gullylabs.com/cdn/shop/files/final_raga_posters-12_1_1_1_1.png?v=1761281256"
+                    alt="Streetwear" loading="lazy">
+                <div class="hover-info">
+                    <h3>Street Culture</h3>
+                    <p>Capturing the raw energy of the underground scene.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://gullylabs.com/cdn/shop/files/DSC8294_1.jpg?v=1755601044"
+                    alt="Street Fashion" loading="lazy">
+                <div class="hover-info">
+                    <h3>Urban Fit</h3>
+                    <p>Where functionality meets high-concept street fashion.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.ytimg.com/vi/87qMf-eQYMo/maxresdefault.jpg" alt="Video Production"
+                    loading="lazy">
+                <div class="hover-info">
+                    <h3>Cinematic Story</h3>
+                    <p>A film-first approach that prioritizes narrative depth.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.ytimg.com/vi/3L19mqT7xCE/maxresdefault.jpg" alt="Tech Campaign"
+                    loading="lazy">
+                <div class="hover-info">
+                    <h3>Future Tech</h3>
+                    <p>Visualizing the invisible: bringing software capabilities to life.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://brewsnspirits.in/images/articles/details/Cover-Whiskey3-A.jpg"
+                    alt="Spirits" loading="lazy">
+                <div class="hover-info">
+                    <h3>Craft Spirits</h3>
+                    <p>Celebrating the artisanal process behind the world's finest whiskies.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://www.hotelierindia.com/cloud/2025/02/13/The-Glenwalk-Nip-Launch-1.jpg"
+                    alt="Glenwalk Launch" loading="lazy">
+                <div class="hover-info">
+                    <h3>Premium Launch</h3>
+                    <p>Introducing a new standard of scotch to a discerning audience.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/inline-images/amrut%20whisky.jpg"
+                    alt="Amrut Whisky" loading="lazy">
+                <div class="hover-info">
+                    <h3>Global Malt</h3>
+                    <p>Taking India's first single malt to the global stage.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://pimwp.s3-accelerate.amazonaws.com/2021/12/beardo-1.jpg" alt="Beardo"
+                    loading="lazy">
+                <div class="hover-info">
+                    <h3>Bold Grooming</h3>
+                    <p>Redefining masculinity with a brand voice that cuts through the noise.</p>
+                </div>
+            </div>
+            <div class="image"><img
+                    src="https://images-static.nykaa.com/media/catalog/product/6/9/69d6c9a797776127306_2.jpg?tr=w-500"
+                    alt="Nykaa Beauty" loading="lazy">
+                <div class="hover-info">
+                    <h3>Beauty Retail</h3>
+                    <p>The omnichannel strategy behind India's beauty giant.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/29/ff/6a/29ff6a85f05b8100d3d076d14116608c.jpg"
+                    alt="Perfume" loading="lazy">
+                <div class="hover-info">
+                    <h3>Self Esteem</h3>
+                    <p>The essence of elegance with this striking blue perfume bottle.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/56/fa/72/56fa7280ee1e4da4b9c8f6d2784f1d5d.jpg"
+                    alt="Windup Watch" loading="lazy">
+                <div class="hover-info">
+                    <h3>Windup Watch</h3>
+                    <p>A sneak preview of the San Francisco Windup Watch Fair.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/5d/72/64/5d72641f76093b0b4213db102dc53419.jpg"
+                    alt="Airlines" loading="lazy">
+                <div class="hover-info">
+                    <h3>Luxury Airlines</h3>
+                    <p>Want to fly business class to Europe without breaking the bank?</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/f2/fa/72/f2fa7288ac5d07c04f52744b6056467b.jpg"
+                    alt="Coffee Benefits" loading="lazy">
+                <div class="hover-info">
+                    <h3>Coffee Benefits</h3>
+                    <p>Indulge in the perfect morning ritual with a creamy cup of coffee!</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/2a/fc/2c/2afc2c530106e57528231d42e320fa63.jpg"
+                    alt="Indian Outfit" loading="lazy">
+                <div class="hover-info">
+                    <h3>Indian Outfit</h3>
+                    <p>Indian Treasures, worn with pride.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/fa/b1/c2/fab1c22ada965c48a54896f3e270bff4.jpg"
+                    alt="Elegance Unfold" loading="lazy">
+                <div class="hover-info">
+                    <h3>Elegance Unfold</h3>
+                    <p>Stepping into a world where elegance is the only language.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/a0/85/c7/a085c7b0491147625e2e722834d2484c.jpg"
+                    alt="Rolex" loading="lazy">
+                <div class="hover-info">
+                    <h3>Legacy of Elegance</h3>
+                    <p>Stepping into a world where elegance is the only language.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/c1/4c/fc/c14cfcda18c9732a76bb0fbfbad0d0fa.jpg"
+                    alt="Beauty Brand" loading="lazy">
+                <div class="hover-info">
+                    <h3>Classy Luxury – Sensa Studio</h3>
+                    <p>A luxurious serif style ideal for upscale and sophisticated projects.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/00/1e/dd/001eddfc4ae1cf9b78cd4bb242a8d3b2.jpg"
+                    alt="Indian Saree" loading="lazy">
+                <div class="hover-info">
+                    <h3>Women Clothing</h3>
+                    <p>Explore stylish ethnic wear like kurtas, suits, sarees, lehengas, and trendy western wear at the
+                        best prices.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/54/d9/49/54d949652d4e67b1601d00ab904d4ca1.jpg"
+                    alt="Indian Lehenga" loading="lazy">
+                <div class="hover-info">
+                    <h3>Nooren Lehenga</h3>
+                    <p>Nooren is more than just a lehenga — it's a vision of royalty brought to life.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/0e/c9/db/0ec9db7f823f5adaf63b620889b87c36.jpg"
+                    alt="Mood Board" loading="lazy">
+                <div class="hover-info">
+                    <h3>Tradition in Life</h3>
+                    <p>The rich and luxurious tradition of India.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/b9/9c/6f/b99c6f52fd3c7d522eb72ea967e58e88.jpg"
+                    alt="Jewelry Brand" loading="lazy">
+                <div class="hover-info">
+                    <h3>Zova Jewelry Brand</h3>
+                    <p>Crafted with precision and passion, Zova creates timeless jewelry pieces that blend modern design
+                        with classic charm.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/83/53/32/835332000a0d5112a385474fe958b5d0.jpg"
+                    alt="Peepal Pati" loading="lazy">
+                <div class="hover-info">
+                    <h3>The Peepal Pati</h3>
+                    <p>Crafted with fine detailing and artistic perfection, it represents harmony, beauty, and spiritual
+                        elegance.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/e6/93/0f/e6930fe8f149b7ed17960649fae67e33.jpg"
+                    alt="Arshiyaa" loading="lazy">
+                <div class="hover-info">
+                    <h3>At House of Arshiyaa</h3>
+                    <p>Heritage does not weigh heavy — it breathes, it moves.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/41/1e/19/411e198ab3a526c23120779addbfee39.jpg"
+                    alt="Biryani Retro" loading="lazy">
+                <div class="hover-info">
+                    <h3>Biryani Retro</h3>
+                    <p>Celebrate the timeless taste of India with AI-generated art of iconic dishes!</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/7e/e5/8d/7ee58d698667d2041bacd3174155dda7.jpg"
+                    alt="Punjab Heritage" loading="lazy">
+                <div class="hover-info">
+                    <h3>Punjab Heritage</h3>
+                    <p>We take pride in crafting our own graphics — each piece is a reflection of our creativity and
+                        storytelling.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/1b/40/fb/1b40fb68ef1c5eff7a5d91d6c4df0fb8.jpg"
+                    alt="Patan Patola" loading="lazy">
+                <div class="hover-info">
+                    <h3>Patan Patola</h3>
+                    <p>Warm up to handwoven sunshine with this hand-picked authentic Yellow Patan Patola Saree.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/14/80/56/148056bf47eb32f640846c7e4249ae51.jpg"
+                    alt="Kantha Sarees" loading="lazy">
+                <div class="hover-info">
+                    <h3>Kantha Sarees</h3>
+                    <p>Welcome monsoon blues with a little something new! Featuring a gorgeous Kantha saree.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/76/7c/1d/767c1ddace0447f7794f08ff464653d8.jpg"
+                    alt="Patiala Noor" loading="lazy">
+                <div class="hover-info">
+                    <h3>Patiala Noor</h3>
+                    <p>Warm up to handwoven sunshine with this hand-picked authentic Yellow Patan Patola.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/fd/6b/ea/fd6bea054f0713687fbde2e0aedd0ded.jpg"
+                    alt="Qurbat" loading="lazy">
+                <div class="hover-info">
+                    <h3>Qurbat</h3>
+                    <p>Qurbat represents closeness of hearts and the beauty of deep connections.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/e9/c4/7b/e9c47b4a088d60cad3bbf823d4257cdc.jpg"
+                    alt="Karm Beer" loading="lazy">
+                <div class="hover-info">
+                    <h3>Karm Beer</h3>
+                    <p>Happiness is not about having more, it's about wanting less.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/d7/30/d7/d730d7584d3bb592631e1ae85ca2b959.jpg"
+                    alt="Paithani Legacy" loading="lazy">
+                <div class="hover-info">
+                    <h3>Paithani Legacy</h3>
+                    <p>A journey through time and tradition. From the royal courts of the Maratha Empire to the
+                        modern-day fashion runways.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/71/94/06/7194062515dc3ae488c729109a79cf44.jpg"
+                    alt="Modern Men" loading="lazy">
+                <div class="hover-info">
+                    <h3>Modern Watch</h3>
+                    <p>Gifts for men who want a quality fashion piece.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/9f/2b/5e/9f2b5eafd34b15563fd3cab7ede4fa0a.jpg"
+                    alt="Gucci Fashion" loading="lazy">
+                <div class="hover-info">
+                    <h3>Gucci Fashion</h3>
+                    <p>Gucci Fashion represents timeless luxury blended with bold creativity.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/a3/36/65/a33665fbc6a3ae76a90884998d5f3641.jpg"
+                    alt="Adidas Shoes" loading="lazy">
+                <div class="hover-info">
+                    <h3>Adidas Shoes</h3>
+                    <p>Known for their iconic three stripes, they offer comfort, flexibility, and a bold sporty look.
+                    </p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/d6/e3/e5/d6e3e5b684955d789a046cccf8249bdb.jpg"
+                    alt="Adore" loading="lazy">
+                <div class="hover-info">
+                    <h3>Adore</h3>
+                    <p>A fashion-forward editorial look in a sleek black-and-white style.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/ac/33/b9/ac33b96cf2b4af5a35e71223bd450f0b.jpg"
+                    alt="Off-White" loading="lazy">
+                <div class="hover-info">
+                    <h3>Off-White</h3>
+                    <p>Inspires clarity, calmness, and confidence through a timeless message of minimal living and
+                        mindful style.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/4c/4e/d2/4c4ed25fcbc9b2b39f1c5a6027070d5d.jpg"
+                    alt="Vogue" loading="lazy">
+                <div class="hover-info">
+                    <h3>Vogue</h3>
+                    <p>With iconic photography and powerful storytelling, it inspires millions to express individuality
+                        through style and confidence.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/28/14/6a/28146a42e053abad351597702ff03efa.jpg"
+                    alt="Prada" loading="lazy">
+                <div class="hover-info">
+                    <h3>Prada Luxury</h3>
+                    <p>Each product is carefully designed using high-quality materials to offer elegance, comfort, and
+                        lasting beauty.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/09/15/08/0915083bd704848e7c8527ba97fded59.jpg"
+                    alt="Cult Beauty" loading="lazy">
+                <div class="hover-info">
+                    <h3>Cult Beauty</h3>
+                    <p>Explore trending beauty brands from the UK's cult favourite Cosmetic Shop.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/ec/14/59/ec1459d90b2d10d904cdd09981cac08c.jpg"
+                    alt="Classic Style" loading="lazy">
+                <div class="hover-info">
+                    <h3>Converse – Classic Style</h3>
+                    <p>The brand represents creativity, self-expression, and timeless fashion.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/1200x/bb/55/c9/bb55c909d0c00994c51a387e365e6445.jpg"
+                    alt="Crocs" loading="lazy">
+                <div class="hover-info">
+                    <h3>Crocs</h3>
+                    <p>Designed for all ages, the brand blends casual fashion with durability and playful creativity.
+                    </p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/d7/81/c4/d781c4a98bd0b3bb7bd20b54526c29b8.jpg"
+                    alt="AirPods Max" loading="lazy">
+                <div class="hover-info">
+                    <h3>AirPods Max</h3>
+                    <p>With high-fidelity audio, adaptive EQ, and a refined design.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/ee/48/46/ee48468c767691d795c20480658e9b93.jpg"
+                    alt="Perfume Bottle" loading="lazy">
+                <div class="hover-info">
+                    <h3>Tom Ford</h3>
+                    <p>Wrapped in rich, woody notes and showcased in an elegant dark bottle.</p>
+                </div>
+            </div>
+            <div class="image"><img src="https://i.pinimg.com/736x/f4/a2/8d/f4a28d76a2327c9fb055ef43e3442649.jpg"
+                    alt="Skin Care" loading="lazy">
+                <div class="hover-info">
+                    <h3>Skin Care</h3>
+                    <p>Iconic fragrance perfect for those who appreciate sophistication and timeless style.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-details">
+            <nav class="footer-nav" aria-label="Legal">
+                <a onclick="openModal('privacy')">Privacy Policy</a>
+                <a onclick="openModal('cookie')">Cookie</a>
+            </nav>
+            <nav class="footer-nav" aria-label="Site links">
+                <a onclick="openModal('subscribe')">Subscribe</a>
+                <a onclick="openModal('connect')">Connect</a>
+                <a onclick="openModal('location')">Location</a>
+                <a onclick="openModal('sitemap')">Sitemap</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modal-privacy">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('privacy')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <p>Last updated: March 2026</p>
+            <p style="margin-top:12px">Archetype is committed to protecting your personal information. We collect only
+                what is necessary to provide our services and never sell your data to third parties.</p>
+            <ul>
+                <li>We collect contact information when you reach out to us.</li>
+                <li>Analytics data is collected anonymously to improve our website.</li>
+                <li>You may request deletion of your data at any time by emailing <strong>privacy@archetype.co</strong>.
+                </li>
+                <li>We use industry-standard encryption to protect all data in transit.</li>
+            </ul>
+            <p style="margin-top:12px">For the full policy, contact us at <strong>privacy@archetype.co</strong>.</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-cookie">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('cookie')">&times;</button>
+            <h2>Cookie Preferences</h2>
+            <p>Manage how we use cookies on this site.</p>
+            <div style="margin-top:18px">
+                <div class="cookie-row"><span class="cookie-label">Essential Cookies</span>
+                    <div class="toggle on" title="Required"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Analytics Cookies</span>
+                    <div class="toggle on" onclick="toggleCookie(this)"></div>
+                </div>
+                <div class="cookie-row"><span class="cookie-label">Marketing Cookies</span>
+                    <div class="toggle" onclick="toggleCookie(this)"></div>
+                </div>
+            </div><button class="modal-btn" onclick="saveCookies()">Save Preferences</button><button
+                class="modal-btn secondary" onclick="acceptAllCookies()">Accept All</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-subscribe">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('subscribe')">&times;</button>
+            <h2>Stay in the Loop</h2>
+            <p>Get our latest thinking, reports, and campaign launches delivered to your inbox.</p><input
+                class="modal-input" type="text" id="sub-name" placeholder="Your name" autocomplete="name"><input
+                class="modal-input" type="email" id="sub-email" placeholder="Your email address" autocomplete="email"
+                style="margin-top:10px"><button class="modal-btn" onclick="handleSubscribe()"
+                style="margin-top:16px;width:100%">Subscribe</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-connect">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('connect')">&times;</button>
+            <h2>Connect With Us</h2>
+            <p>Follow Archetype across platforms for the latest work and ideas.</p>
+            <div class="connect-links"><a class="connect-link" href="https://instagram.com" target="_blank"
+                    rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a><a class="connect-link"
+                    href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>
+                    LinkedIn</a><a class="connect-link" href="https://twitter.com" target="_blank" rel="noopener"><i
+                        class="fa-brands fa-x-twitter"></i> X / Twitter</a><a class="connect-link"
+                    href="https://behance.net" target="_blank" rel="noopener"><i class="fa-brands fa-behance"></i>
+                    Behance</a></div>
+            <p style="margin-top:20px">Or email us at <strong>hello@archetype.co</strong></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-location">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('location')">&times;</button>
+            <h2>Our Offices</h2>
+            <p>Archetype operates globally across key creative hubs.</p>
+            <ul style="margin-top:14px;list-style:none;padding:0">
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Mumbai</strong> — Bandra Kurla
+                    Complex, Mumbai 400051</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>New York</strong> — 350 Fifth Avenue,
+                    New York, NY 10118</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>London</strong> — 1 Canada Square,
+                    Canary Wharf, E14 5AB</li>
+                <li style="padding:8px 0;border-bottom:1px solid #f0f0f0"><strong>Singapore</strong> — 1 Raffles Quay,
+                    Singapore 048583</li>
+                <li style="padding:8px 0"><strong>Dubai</strong> — Dubai Media City, UAE</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-sitemap">
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('sitemap')">&times;</button>
+            <h2>Sitemap</h2>
+            <p>All pages on the Archetype website.</p>
+            <div class="sitemap-cols"><a href="index.html">Work</a><a href="about.html">About</a><a
+                    href="team.html">Team</a><a href="ideas.html">Intelligence</a><a href="careers.html">Careers</a><a
+                    href="contact.html">Contact</a></div>
+        </div>
+    </div>
+
+    <!-- Search overlay -->
+    <div class="search-overlay" id="searchOverlay" role="search">
+        <button class="search-close" onclick="closeSearch()" aria-label="Close search">&times;</button>
+        <input type="text" id="searchInput" placeholder="Search our work…" oninput="handleSearch(this.value)"
+            onkeydown="if(event.key==='Escape')closeSearch()" autocomplete="off">
+        <p class="search-hint">Press <kbd>Esc</kbd> to close</p>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* Scroll shadow */
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+        /* Hamburger */
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }));
+
+        /* Modals */
+        function openModal(id) {
+            document.getElementById('modal-' + id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById('modal-' + id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', function (e) {
+            if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; }
+        }));
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; });
+            closeSearch();
+        });
+
+        /* Cookies */
+        function toggleCookie(el) { el.classList.toggle('on'); }
+        function saveCookies() { closeModal('cookie'); showToast('Cookie preferences saved.'); }
+        function acceptAllCookies() { document.querySelectorAll('.toggle').forEach(t => t.classList.add('on')); closeModal('cookie'); showToast('All cookies accepted.'); }
+
+        /* Subscribe */
+        function handleSubscribe() {
+            const name = document.getElementById('sub-name').value.trim();
+            const email = document.getElementById('sub-email').value.trim();
+            if (!name) { showToast('Please enter your name.'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.'); return; }
+            closeModal('subscribe');
+            showToast(`Thanks, ${name}! You're subscribed.`);
+            document.getElementById('sub-name').value = document.getElementById('sub-email').value = '';
+        }
+
+        /* Search */
+        const searchTrigger = document.getElementById('searchTrigger');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const searchInput = document.getElementById('searchInput');
+
+        function openSearch() { searchOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; setTimeout(() => searchInput.focus(), 60); }
+        function closeSearch() { searchOverlay.classList.remove('active'); searchInput.value = ''; document.body.style.overflow = ''; document.querySelectorAll('.image').forEach(el => el.style.display = ''); }
+
+        searchTrigger.addEventListener('click', openSearch);
+        searchTrigger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openSearch(); });
+
+        function handleSearch(q) {
+            q = q.toLowerCase().trim();
+            document.querySelectorAll('.image').forEach(el => {
+                if (!q) { el.style.display = ''; return; }
+                const t = (el.querySelector('h3')?.textContent || '').toLowerCase();
+                const d = (el.querySelector('p')?.textContent || '').toLowerCase();
+                el.style.display = (t.includes(q) || d.includes(q)) ? '' : 'none';
+            });
+        }
+
+        /* Toast */
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+
+</html>
